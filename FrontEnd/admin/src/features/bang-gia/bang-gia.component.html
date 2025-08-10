@@ -1,0 +1,96 @@
+<div class="price-table">
+  <!-- LOCATION TRACK -->
+  <div class="bg-white dark:bg-gray-700 p-3 rounded-lg mb-4">
+    <span class="text-slate-400"><a href="#">Dashboard\ </a></span>
+    <span class="font-bold dark:text-white"
+      ><a routerLink="/bang-gia">Danh sách bảng giá\ </a></span
+    >
+  </div>
+
+  <!-- OPERATIONS -->
+  <div class="flex items-center bg-white dark:bg-gray-700 p-3 rounded-lg mb-4">
+    <a
+      class="bg-blue-600 dark:bg-pink-600 text-white active:bg-pink-600 font-bold uppercase text-sm px-4 py-2 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+      type="button"
+      href="/them-bang-gia"
+    >
+      <i class="fa-solid fa-plus"></i>  
+      Thêm bảng giá
+    </a>
+
+    <input type="text" class="p-1 rounded-md basic-input w-[40%]" placeholder="Tìm bảng giá ..." />
+
+    <div>
+      <span class="font-bold dark:text-white">Filter: </span>
+    </div>
+  </div>
+
+  <!-- PRICE TABLE LIST -->
+  <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+    <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+      <thead
+        class="text-xs text-gray-900 uppercase bg-gray-200 dark:bg-gray-700 dark:text-gray-400"
+      >
+        <tr>
+          <th scope="col" class="px-6 py-3">PriceID</th>
+          <th scope="col" class="px-6 py-3">PriceName</th>
+          <th scope="col" class="px-6 py-3">PriceNameE</th>
+          <th scope="col" class="px-6 py-3">FromDate</th>
+          <th scope="col" class="px-6 py-3">ToDate</th>
+          <th scope="col" class="px-6 py-3">Using</th>
+          <th scope="col" class="px-6 py-3">PriceDefault</th>
+          <th scope="col" class="px-6 py-3">ProdCat</th>
+          <th scope="col" class="px-6 py-3">Cust.Kind</th>
+          <!-- <th scope="col" class="px-6 py-3">AllowEdit</th> -->
+          <th scope="col" class="px-6 py-3">VAT</th>
+          <th scope="col" class="px-6 py-3">Action</th>
+        </tr>
+      </thead>
+      <tbody *ngIf = "(priceTableInfos$ | async) as infos">
+        <tr *ngFor = "let info of infos" class="bg-white border-b dark:bg-gray-900 dark:border-gray-700">
+          <th
+            scope="row"
+            class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white w-[120px]"
+          >
+            <div class="truncate w-[120px] md:text-ellipsis">{{ info.id }}</div>
+          </th>
+          <td class="px-6 py-4">{{ info.priceName }}</td>
+          <td class="px-6 py-4">{{ info.priceNameE }}</td>
+          <td class="px-6 py-4">{{ info.fromDate | date:'shortDate'}}</td>
+          <td class="px-6 py-4">{{ info.toDate | date:'shortDate'}}</td>
+          <td class="px-6 py-4">
+            <div *ngIf = "!info.noUse" class="boder-none bg-green-700 text-white font-bold p-2 rounded-sm inline">
+              InUse
+            </div>
+            <div *ngIf = "info.noUse" class="boder-none bg-slate-700 text-white font-bold p-2 rounded-sm inline">
+              Disabled
+            </div>
+          </td>
+          <td class="px-6 py-4">{{ info.priceDefault }}</td>
+          <td class="px-6 py-4">{{ info.prodCat }}</td>
+          <td class="px-6 py-4 text-center">{{ info.priceDefault }}</td>
+          <td class="px-6 py-4">{{ info.vat }}</td>
+          <td class="px-2 py-4">
+            <div class="flex justify-between">
+              <a
+                [routerLink]="['/sua-bang-gia', info.id]"
+                class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
+                >Edit</a
+              >
+              <a
+                (click)="modalService.toggleModal()"
+                class="font-medium text-red-600 dark:text-red-500 hover:underline"
+                >Delete</a
+              >
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Model -->
+  <sc-basic-modal [showModal]="modalService.showModal" (toggleModal)="modalService.toggleModal()"></sc-basic-modal>
+</div>
+
+<router-outlet></router-outlet>

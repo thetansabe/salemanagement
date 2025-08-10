@@ -1,0 +1,12 @@
+.hang-hoa-vat-tu{
+    width: 100vw;
+    min-height: 100vh;
+    background-color: var(--bg-container);
+    padding: 6rem 0.5rem 0 4rem;
+    
+}
+
+:host{
+    display: block;
+    color: var(--text-primary-light);
+}

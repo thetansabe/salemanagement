@@ -1,0 +1,59 @@
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    font-weight: 400;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style-type: none;
+}
+
+body {
+    min-height: 100vh;
+    text-rendering: optimizeSpeed;
+    line-height: 1.5;
+
+    font-family: $ff-sans-normal;
+    font-size: $fs-200;
+
+    color: hsl($clr-white);
+    background-color: hsl($clr-dark);
+}
+
+/* Fluid image */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    border: none;
+    outline: none;
+    color: inherit;
+    font: inherit;
+    background: transparent;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}

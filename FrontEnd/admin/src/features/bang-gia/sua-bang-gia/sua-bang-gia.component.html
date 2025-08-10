@@ -1,0 +1,29 @@
+<div class="edit-price-table">
+  <!-- LOCATION TRACK -->
+  <div class="bg-white dark:bg-gray-700 p-3 rounded-lg mb-4">
+    <span class="text-slate-400"><a href="#">Dashboard\ </a></span>
+    <span class="text-slate-400 dark:text-white"
+      ><a routerLink="/bang-gia">Danh sách bảng giá\ </a></span
+    >
+    <span class="font-bold dark:text-white"
+      ><a routerLink="/them-bang-gia">Sửa bảng giá\ </a></span
+    >
+  </div>
+  
+  <!-- MAIN CONTENT -->
+  <div class="flex flex-wrap">
+    <!-- add new price table -->
+    <sc-chi-tiet-bang class="w-[58%]" 
+      *ngIf="currPriceId" 
+      [currPriceId] = "currPriceId"
+      [isEditing] = "true"
+    ></sc-chi-tiet-bang>
+
+    <!-- add new product -->
+    <sc-them-san-pham class="w-[40%]"></sc-them-san-pham>
+  </div>
+</div>
+
+<!-- (savePriceTableFunc)="savePriceTable($event)" 
+      [infoForEdit]="priceTableInfo$" [isEditing] = "true" 
+      [itemsForCreate] = "itemsForUI$" -->

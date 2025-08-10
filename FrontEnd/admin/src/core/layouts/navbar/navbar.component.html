@@ -1,0 +1,186 @@
+<nav class="navbar">
+  <ul class="navbar-nav">
+    <!-- <li class="nav-item logo">
+        <a href="#" class="nav-link">
+          <i class="fa-solid nav-icon fa-layer-group"></i>
+          <span class="nav-title">Admin</span>
+        </a>
+      </li> -->
+
+    <li class="nav-item">
+      <div class="nav-seleted"></div>
+      <a href="#" [routerLink]="'ban-hang-thu'" class="nav-link">
+        <i class="fa-solid nav-icon fa-money-bill-trend-up"></i>
+        <span class="nav-title">Bán hàng - Thu</span>
+      </a>
+
+      <ul class="sub-menu">
+        <li class="sub-item">
+          <a href="#">Hóa đơn bán hàng</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Hóa đơn bán lẻ</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Phiếu nhập hàng trả</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Phiếu thu công nợ</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Phiếu thu tiền mặt</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="nav-item">
+      <div class="nav-seleted"></div>
+      <a href="#" class="nav-link">
+        <i class="fa-solid nav-icon fa-sack-xmark"></i>
+        <span class="nav-title">Mua hàng - Chi</span>
+      </a>
+
+      <ul class="sub-menu">
+        <li class="sub-item">
+          <a href="#">Hóa đơn mua hàng</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Phiếu trả hàng nhà cung cấp</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Phiếu chi công nợ</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Phiếu chi tiền mặt</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Báo cáo mua hàng</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="nav-item">
+      <div class="nav-seleted"></div>
+      <a href="#" class="nav-link">
+        <i class="fa-solid nav-icon fa-warehouse"></i>
+        <span class="nav-title">Kho hàng</span>
+      </a>
+
+      <ul class="sub-menu">
+        <li class="sub-item">
+          <a href="#">Phiếu nhập kho</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Phiếu xuất kho</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Phiếu chuyển kho</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Kiểm kê</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Báo cáo xuất nhập tiền</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="nav-item">
+      <div class="nav-seleted"></div>
+      <a href="#" class="nav-link">
+        <i class="fa-solid nav-icon fa-flag"></i>
+        <span class="nav-title">Báo cáo</span>
+      </a>
+
+      <ul class="sub-menu">
+        <li class="sub-item">
+          <a href="#">Báo cáo chi phí</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Báo cáo lãi ròng</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Số quỹ tiền mặt</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Báo cáo công nợ khách hàng</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Báo cáo kết quả kinh doanh</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="nav-item">
+      <div class="nav-seleted"></div>
+      <a routerLink="/bang-gia" class="nav-link">
+        <i class="fa-solid fa-money-bill ml-1"></i>
+        <span class="nav-title">Quản lí giá</span>
+      </a>
+
+      <ul class="sub-menu">
+        <li class="sub-item">
+          <a routerLink="/bang-gia/them-bang-gia">Thêm bảng giá</a>
+        </li>
+
+        <li class="sub-item">
+          <a routerLink="/bang-gia">Danh sách bảng giá</a>
+        </li>
+
+        <li class="sub-item">
+          <a href="#">Chương trình khuyến mãi</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="nav-item">
+      <div class="nav-seleted"></div>
+      <a href="#" class="nav-link">
+        <i class="fa-sharp fa-solid nav-icon fa-wrench"></i>
+        <span class="nav-title">Hệ thống</span>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <div class="nav-seleted"></div>
+      <a href="#" class="nav-link">
+        <i class="fa-solid nav-icon fa-user-tie"></i>
+        <span class="nav-title">Phân quyền</span>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <div class="nav-seleted"></div>
+      <a [routerLink]="'/hang-hoa-vat-tu'" class="nav-link">
+        <i class="fa-solid nav-icon fa-money-bill-trend-up"></i>
+        <span class="nav-title">Hàng hóa -vật tư</span>
+      </a>
+    
+      <ul class="sub-menu">
+        <li class="sub-item">
+          <a [routerLink]="'/hang-hoa-vat-tu/danh-sach-hang-hoa'">Danh sách hàng hóa</a>
+        </li>
+    
+        <li class="sub-item">
+          <a [routerLink]="'/hang-hoa-vat-tu/khai-hang-hoa'">Khai báo thông tin hàng hóa</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>

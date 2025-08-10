@@ -1,0 +1,15 @@
+main {
+  box-sizing: border-box;
+  margin: 5rem 0 0 3rem;
+  padding: 2rem;
+  margin-right: 0;
+  padding-right: 1rem;
+  background-color: var(--bg-container);
+  max-width: 100vw;
+  
+}
+
+h1,
+p {
+  color: var(--text-prime);
+}

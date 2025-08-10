@@ -1,0 +1,30 @@
+USE [SaleManagement]
+GO
+
+/****** Object:  UserDefinedFunction [dbo].[E00F_CHECKUNIT_INVALID]    Script Date: 3/16/2023 9:32:28 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE FUNCTION [dbo].[E00F_CHECKUNIT_INVALID]
+(@ProdID varchar(50),
+@UnitID varchar(50)
+)
+returns bit
+ 
+AS
+BEGIN
+DECLARE @RE BIT
+IF EXISTS (SELECT * FROM E00T.ProductUnit WHERE PRODID = @PRODID AND UNITID = @UNITID)
+SET @RE= 1
+ELSE 
+SET @RE= 0
+RETURN ISNULL(@RE,0)
+END
+
+
+GO
+
+

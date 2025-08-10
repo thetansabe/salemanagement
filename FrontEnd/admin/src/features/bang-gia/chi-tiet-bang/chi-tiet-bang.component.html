@@ -1,0 +1,217 @@
+<div *ngIf = "priceTableInfo" class="bg-white dark:bg-slate-500 p-3 dark:text-white">
+  <!-- info rows -->
+  <div class="flex w-full justify-start items-center mb-2">
+    <div class="w-[24%]">Mã bảng giá*:</div>
+    <input
+      type="text"
+      class="p-1 rounded-md w-full basic-input"
+      disabled
+      [(ngModel)]="priceTableInfo.id"
+    />
+  </div>
+
+  <div class="flex w-full justify-start items-center mb-2">
+    <div class="w-[24%]">Tên bảng giá*:</div>
+    <input
+      type="text"
+      class="p-1 rounded-md w-full basic-input"
+      placeholder="Bắt buộc ..."
+      [(ngModel)]="priceTableInfo.priceName"
+    />
+  </div>
+
+  <div class="flex w-full justify-start items-center mb-2">
+    <div class="w-[24%]">Ngày hiệu lực:</div>
+
+    <div class="flex w-full items-center justify-between">
+      <input
+        type="datetime-local"
+        class="p-1 rounded-md basic-input"
+        [(ngModel)]="priceTableInfo.fromDate"
+      />
+
+      <div class="flex flex-1 items-center justify-around ml-5">
+        <div>Ngày hết hạn:</div>
+        <input
+          type="datetime-local"
+          class="p-1 rounded-md basic-input"
+          [(ngModel)]="priceTableInfo.toDate"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="flex w-full justify-start items-center mb-2">
+    <div class="w-[24%]">Khách áp dụng:</div>
+
+    <div class="flex w-full items-center justify-between">
+      <select class="p-1 rounded-md basic-input" [(ngModel)]="priceTableInfo.applyCustKind">
+        <option value="Tất cả" [selected]="priceTableInfo.applyCustKind === 'Tất cả'">Tất cả</option>
+        <option value="Khách lẻ" [selected]="priceTableInfo.applyCustKind === 'Khách lẻ'">Khách lẻ</option>
+        <option value="Khách sỉ" [selected]="priceTableInfo.applyCustKind === 'Khách sỉ'">Khách sỉ</option>
+      </select>
+
+      <div class="flex flex-1 items-center justify-around ml-5">
+        <div>Trạng thái áp dụng:</div>
+        <select class="p-1 rounded-md basic-input" [(ngModel)]="priceTableInfo.noUse">
+          <option
+            *ngFor="let status of inUseOptions"
+            [ngValue]="status"
+            [selected]="status === priceTableInfo.noUse"
+          >
+            {{ status ? 'NoUse' : 'InUse'}}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-between items-center my-3">
+    <h2 class="text-lg font-bold dark:text-white">
+      Danh sách sản phẩm được áp dụng bảng giá:
+    </h2>
+
+    <button
+      class="h-[36px] bg-blue-600 dark:bg-pink-600 text-white active:bg-pink-600 font-bold uppercase text-sm px-4 py-2 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+      type="button"
+      (click)="savePriceTable()"
+    >
+      <i class="fa-solid fa-floppy-disk mr-1"></i>
+      Lưu bảng
+    </button>
+  </div>
+
+  <div class="flex justify-between">
+    <div>
+      <label for="">Thêm sản phẩm: </label>
+      <input 
+        class="basic-input mx-2 rounded-md px-1"
+        type="text" placeholder="Mã hàng"
+        [(ngModel)] = "prodId2ForAdd"
+      >
+
+      <button
+      class="h-[36px] bg-blue-600 dark:bg-pink-600 text-white active:bg-pink-600 font-bold uppercase text-sm px-4 py-2 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+      type="button"
+      (click)="addNewItemForUI()"
+    >
+      <i class="fa-solid fa-plus"></i>
+      Thêm hàng
+    </button>
+    </div>
+
+    
+  </div>
+
+  <!-- table info -->
+  <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+    <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+      <thead
+        class="text-xs text-gray-900 uppercase bg-gray-200 dark:bg-gray-700 dark:text-gray-400"
+      >
+        <tr>
+          <th scope="col" class="px-6 py-3 text-center">Mã hàng</th>
+          <th scope="col" class="px-6 py-3">Tên hàng</th>
+          <th scope="col" class="px-6 py-3">ĐVT</th>
+          <th scope="col" class="px-6 py-3">Tiền tệ</th>
+          <th scope="col" class="px-6 py-3">VAT</th>
+          <th scope="col" class="px-6 py-3">Giá cấp 1</th>
+          <th scope="col" class="px-6 py-3">Chiết khấu</th>
+          <th scope="col" class="px-6 py-3">Tiền CK</th>
+          <th scope="col" class="px-6 py-3">Cho sửa</th>
+          <th scope="col" class="px-6 py-3">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="itemsForUI as itemTableData">
+        <tr
+          *ngFor="let item of itemTableData"
+          class="bg-white border-b dark:bg-gray-900 dark:border-gray-700"
+        >
+          <th
+            scope="row"
+            class="w-[120px] px-2 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+          >
+            <div class="truncate w-[120px]">{{ item.id2 }}</div>
+          </th>
+          <td class="p-2">
+            <p class="truncate">{{ item.name }}</p>
+          </td>
+          <td class="p-2 text-center">{{ item.unit }}</td>
+          <td class="p-2">
+            <select class="bg-transparent" [(ngModel)]="item.currency">
+              <option
+                *ngFor="let curr of currencyOptions"
+                [ngValue]="curr"
+                [selected]="curr === item.currency"
+              >
+                {{ curr }}
+              </option>
+            </select>
+          </td>
+          <td class="p-2">
+            <select class="bg-transparent" [(ngModel)]="item.vatRate">
+              <option
+                *ngFor="let vat of vatOptions"
+                [ngValue]="vat"
+                [selected]="vat === item.vatRate"
+              >
+                {{ vat }}%
+              </option>
+            </select>
+          </td>
+          <td class="p-2">
+            <input
+              class="w-full bg-transparent border-b-2 border-b-blue-700 dark:border-b-pink-700 px-1"
+              type="number"
+              [(ngModel)]="item.price"
+            />
+          </td>
+          <td class="p-2">
+            <input
+              class="w-full bg-transparent border-b-2 border-b-blue-700 dark:border-b-pink-700 px-1"
+              type="number"
+              [(ngModel)]="item.discount"
+            />
+          </td>
+          <td class="p-2">
+            <input
+              class="w-full bg-transparent border-b-2 border-b-blue-700 dark:border-b-pink-700 px-1"
+              type="number"
+              [(ngModel)]="item.disPayment"
+            />
+          </td>
+
+          <td class="p-2">
+            <select *ngIf="item.allowEdit || isEditing" class="bg-transparent" [(ngModel)]="item.allowEdit">
+              <option
+                *ngFor="let edit of editOptions"
+                [ngValue]="edit"
+                [selected]="edit === item.allowEdit"
+              >
+                {{ edit ? 'allow' : 'disable' }}
+              </option>
+            </select>
+
+            <div *ngIf="!item.allowEdit && !isEditing" class="text-center">
+              <i class="fa-solid fa-lock text-slate-500 text-center"></i>
+            </div>
+          </td>
+
+          <td class="p-2 flex justify-center">
+            <button *ngIf="item.allowEdit || isEditing" class="bg-red-500 rounded-md p-2 mx-auto" (click)="deleteItemRow(item.primeId)">
+              <i class="fa-sharp fa-solid fa-trash text-white"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Model -->
+<sc-basic-modal 
+  [showModal]="modalService.showModal" 
+  (toggleModal)="modalService.toggleModal()">
+</sc-basic-modal>
+
+

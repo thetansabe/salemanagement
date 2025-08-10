@@ -1,0 +1,83 @@
+/* USER INFO DROPDOWN */
+.masthead-info_option {
+    display: block;
+    position: absolute;
+  
+    background-color: var(--bg-nav);
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px,
+      rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px,
+      rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  
+    box-sizing: unset;
+    border-radius: 8px;
+    right: 4px;
+    top: 4rem;
+  
+    /* display: none; */
+    z-index: 2;
+  }
+  
+
+  
+  .info-option_item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--primary-color);
+    color: var(--text-prime);
+  }
+  
+  .info-option_item a {
+    display: flex;
+    align-items: center;
+  }
+  
+  .info-option_item i {
+    width: 2rem;
+    text-align: center;
+  }
+  
+  .info-option_item:hover {
+    background-color: var(--bg-shadow);
+    border-left: 4px solid var(--primary-color);
+  }
+  
+  .toggle {
+    display: inline-block;
+    height: 1.5rem;
+    position: relative;
+    width: 3rem;
+    margin-left: 1rem;
+  }
+  .toggle input[type="checkbox"] {
+    display: none;
+  }
+  .toggle .slider {
+    background-color: var(--bg-dark-secondary);
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    transition: 0.4s;
+    position: relative;
+    border-radius: 50px;
+  }
+  
+  .toggle .slider:before {
+    background-color: #fff;
+    bottom: 2px;
+    content: "";
+    height: 1.3rem;
+    left: 4px;
+    position: absolute;
+    transition: 0.4s;
+    width: 1.3rem;
+    border-radius: 50px;
+  }
+  
+  .toggle input[type="checkbox"]:checked + .slider {
+    background-color: var(--primary-color);
+  }
+  .toggle input[type="checkbox"]:checked + .slider:before {
+    transform: translateX(1.5rem);
+  }
+  

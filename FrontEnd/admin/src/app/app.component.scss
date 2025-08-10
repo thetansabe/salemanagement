@@ -1,0 +1,11 @@
+.god__grid-container {
+    height: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+}
+
+.main__grid-container {
+    display: grid;
+    grid-template-rows: 10vh auto 10vh;
+}

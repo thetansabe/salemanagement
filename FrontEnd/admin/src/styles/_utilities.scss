@@ -1,0 +1,85 @@
+/* Custom Properties */
+/* colors */
+.bg-dark {background-color: hsl($clr-dark);}
+
+.bg-accent { background-color: hsl($clr-light);}
+
+.bg-white { background-color: hsl($clr-white);}
+
+.bg-accent-dark { background-color: hsl($clr-light) }
+
+.text-dark { color: hsl($clr-dark);}
+
+.text-accent { color: hsl($clr-light);}
+
+.text-white { color: hsl($clr-white);}
+
+.text-accent-dark { color: hsl(231 77% 90% / 20%);}
+
+
+/* typography */
+.ff-serif {font-family: $ff-serif;}
+.ff-sans-cond {font-family: $ff-sans-cond;}
+.ff-sans-normal {font-family: $ff-sans-normal;}
+
+.fs-100 {font-size: $fs-100;}
+.fs-200 {font-size: $fs-200;}
+.fs-300 {font-size: $fs-300;}
+.fs-400 {font-size: $fs-400;}
+.fs-500 {font-size: $fs-500;}
+.fs-600 {font-size: $fs-600;}
+.fs-700 {font-size: $fs-700;}
+.fs-800 {font-size: $fs-800;}
+.fs-900 {font-size: $fs-900;}
+
+.letter-spacing-1 {letter-spacing: 4.75px;}
+.letter-spacing-2 {letter-spacing: 2.7px;}
+.letter-spacing-3 {letter-spacing: 2.35px;}
+
+.uppercase {text-transform: uppercase;}
+
+/* avoid breaking line in larger font-size */
+.fs-900,
+.fs-800,
+.fs-700,
+.fs-600 {
+    line-height: 1.1;
+}
+
+
+.flex {
+    display: flex;
+    gap: $gap;
+}
+
+.grid {
+    display: grid;
+    gap: $gap;
+}
+
+.flow > *:not(:first-child){
+    margin-top: $flow-space;
+    outline: 1px solid red;
+}
+
+.container {
+    max-width: 80%;
+    height: auto;
+    
+    margin: auto;
+    padding: 0 2em;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    
+    border: 0;
+}

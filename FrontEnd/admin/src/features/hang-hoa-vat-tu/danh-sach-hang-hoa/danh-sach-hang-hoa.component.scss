@@ -1,0 +1,143 @@
+:host {
+    // local var inside this scope not affect other components
+    $text-prime-light: #f5f5f5;
+    $text-prime-dark: black;
+    $text-secondary: #c7c7c7;
+    $bg-main-dark: #1e1e1e;
+    $bg-main-light: #f9f7f7;
+    $bg-secondary: #eae6e6;
+
+    .table-container {
+        overflow-x: auto;
+        table {
+            table-layout: fixed;
+            border-collapse: collapse;
+            min-width: 100%;
+            
+            text-align: center;
+            color: inherit;
+            
+            th,td { min-width: 108px; }
+            th {
+                padding: 0.8rem .6rem;
+                color: $text-prime-light;
+                background-color: $bg-main-dark;
+            }
+            td { padding-top: 12px; }
+            tr:not(:first-child){
+                cursor: pointer;
+                transition: all 0.2s linear;
+                &:nth-child(even) { background-color: $bg-main-light; }
+                &:nth-child(odd) { background-color: $bg-secondary; }
+                &:hover { opacity: 0.7; transform: scale(1.001);}
+            }
+            .btn-container {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+    
+                button {
+                    display: inline-block;
+                    padding: 0.2rem 0.4rem;
+                    
+                    color: $text-prime-light;
+                    font: 400 1.2rem 'Roboto', sans-serif;
+                    border-radius: 0.2rem;
+                    
+                    cursor: pointer;
+                    transition: all 0.2s ease-in-out;
+                    &:hover { transform: scale(1.1); opacity: .7; }
+                }
+                .bg-success { background-color: green; }
+                .bg-warning { background-color: red; }
+            }
+        }
+    }
+        
+    @import '/src/styles/variables';
+    @import '/src/styles/resets';
+    @import '/src/styles/mixins';
+    
+    section.form-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        width: 100vw;
+        height: 100vh;
+    
+        min-width: 800px;
+        background-color: $bg-main-dark;
+    }
+    
+    form {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 2;
+        transform: translate(-50%, -50%);
+    
+        background-color: white;
+        width: 50%;
+        min-width: 600px;
+        padding: 35px 50px;
+        @include card;
+    
+        .form__header {
+            @include flex { flex-direction: row; justify-content: space-between;}
+            button {
+                position: relative; top: -20px;
+                font-size: 2rem;
+                @include btn-hover-zoom { color: red; };
+            }
+        }
+        .img-container {
+            width: 200px; /*ko duoc la 100% vi no se bi vuot ra ngoai*/
+            height: 200px;
+            margin: 1rem auto;
+            img { border-radius: 50%; }
+        }
+    
+        .form__body {
+            .form__body__group {
+                input,
+                select { 
+                    @include full-width-form-control;
+                }
+            }
+        }
+    
+        .form__footer {
+            @include flex { justify-content: center; }
+            padding: 1rem 0;
+            button {
+                padding: .5rem 1rem;
+                margin: 0 .5rem;
+                border-radius: 5px;
+                background-color: #333;
+                color: white;
+                opacity: .8;
+                transition: all .2s ease-in-out;
+                &:hover { opacity: 1; transform: scale(1.01);}
+            }
+            
+        }
+    }
+    
+    @include pc-screen {
+        .form__footer {
+            button { @include full-width-form-control; }
+        }
+    
+        /*inline form chi dung cho it form contrl*/
+        .form__body {
+            @include flex { flex-direction: row; justify-content: space-between; }
+    
+            .form__body__group {
+                @include flex { justify-content: space-between; }
+                // input, select { width: 450px !important; margin: 0; } /*phai co !important vi no bi override va co width la px chu ko la %*/
+                input, select { width: auto !important; margin-left: .3rem !important; } /*phai co !important vi no bi override va co width la px chu ko la %*/
+            }
+        }
+    }
+}

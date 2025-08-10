@@ -1,0 +1,169 @@
+/* MASTHEAD */
+.masthead {
+    position: fixed;
+    background-color: var(--bg-nav);
+    width: 100vw;
+  
+    z-index: 1;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    box-shadow: rgba(0, 0, 0, 0.09) 0px 3px 12px;
+  }
+  
+  .masthead:hover {
+    cursor: pointer;
+  }
+  
+  .masthead-info_title{
+    color: var(--text-prime);
+  }
+  /* LOGO */
+  .logo {
+    width: 100%;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+  }
+  
+  .logo span{
+      margin-left: 12px;
+  }
+  
+  .masthead-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 60%;
+    font-size: 1.3rem;
+  }
+  
+  .masthead-right_account {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .masthead-account_info a {
+    color: var(--text-prime);
+  }
+  
+  .masthead-account_avatar {
+    background-color: var(--bg-shadow);
+    width: 2rem;
+    height: 2rem;
+    text-align: center;
+    border-radius: 50%;
+    margin: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-prime);
+  }
+  
+  .masthead-right_noti {
+    position: relative;
+    margin-right: 2rem;
+    color: var(--text-prime);
+  }
+  
+  .masthead-right_noti .fa-bell {
+    position: absolute;
+    top: -12px;
+    left: -12px;
+  }
+  
+  .masthead-noticount {
+    font-size: 0.8rem;
+    background-color: red;
+    padding: 2px;
+    border-radius: 30%;
+    position: absolute;
+    top: -1rem;
+    color: white;
+  }
+  
+  /* USER INFO DROPDOWN */
+  .masthead-info_option {
+    display: block;
+    position: absolute;
+  
+    background-color: var(--bg-nav);
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px,
+      rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px,
+      rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  
+    box-sizing: unset;
+    border-radius: 8px;
+    right: 4px;
+    top: 4rem;
+  
+    display: none;
+    z-index: 2;
+  }
+  
+  .masthead-account_info:focus-within .masthead-info_option {
+    display: inline;
+  }
+  
+  .info-option_item {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--primary-color);
+  }
+  
+  .info-option_item a {
+    display: flex;
+    align-items: center;
+  }
+  
+  .info-option_item i {
+    width: 2rem;
+    text-align: center;
+  }
+  
+  .info-option_item:hover {
+    background-color: var(--bg-shadow);
+    border-left: 4px solid var(--primary-color);
+  }
+  
+  .toggle {
+    display: inline-block;
+    height: 1.5rem;
+    position: relative;
+    width: 3rem;
+    margin-left: 1rem;
+  }
+  .toggle input[type="checkbox"] {
+    display: none;
+  }
+  .toggle .slider {
+    background-color: var(--bg-dark-secondary);
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    transition: 0.4s;
+    position: relative;
+    border-radius: 50px;
+  }
+  
+  .toggle .slider:before {
+    background-color: #fff;
+    bottom: 2px;
+    content: "";
+    height: 1.3rem;
+    left: 4px;
+    position: absolute;
+    transition: 0.4s;
+    width: 1.3rem;
+    border-radius: 50px;
+  }
+  
+  .toggle input[type="checkbox"]:checked + .slider {
+    background-color: var(--primary-color);
+  }
+  .toggle input[type="checkbox"]:checked + .slider:before {
+    transform: translateX(1.5rem);
+  }
+  

@@ -1,0 +1,38 @@
+<section class="form-container">
+    <form (ngSubmit)="onSubmit()">
+        <div class="form__header">
+            <h2>Make new product</h2>
+            <button (click)="onClose()">&times;</button>
+        </div>
+        <div class="img-container">
+            <img src="/assets/img/product_edit.jpg" alt="">
+        </div>
+        <div class="form__body">
+            <div class="form__body__group">
+                <label for="prodName">Product 's name: </label>
+                <input required 
+                       id="prodName" 
+                       type="text" 
+                       [(ngModel)]="ProductNameModal" 
+                       name="prodName"
+                >
+            </div> 
+            <!-- Het from group -->
+
+            <div class="form__body__group">
+                <label for="unitName">Product 's unit: </label>
+                    <select id="unitName" 
+                            [(ngModel)]="this.UnitNameModal" 
+                            name="unitName"
+                    > 
+                    <option value="" [defaultSelected]="">Unit:</option>
+                    <option *ngFor="let unit of this.Units" [ngValue]="unit">{{unit}}</option>
+                </select>
+            </div> 
+            <!-- Het from group -->
+        </div>
+        <div class="form__footer">
+            <button type="submit">Create</button>
+        </div>
+    </form>
+</section>

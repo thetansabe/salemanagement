@@ -1,0 +1,47 @@
+{
+  "profiles": {
+    "Docker Compose": {
+      "commandName": "DockerCompose",
+      "commandVersion": "1.0",
+      "serviceActions": {
+        "erp.counter.api": "StartDebugging",
+        "erp.e00t.api": "StartDebugging",
+        "docker-mssql": "StartWithoutDebugging",
+        "erp.admin.frontend": "StartWithoutDebugging"
+      }
+    },
+    "Start Mssql": {
+      "commandName": "DockerCompose",
+      "commandVersion": "1.0",
+      "serviceActions": {
+        "docker-mssql": "StartWithoutDebugging",
+        "erp.counter.api": "DoNotStart",
+        "erp.e00t.api": "DoNotStart",
+        "erp.admin.frontend": "DoNotStart"
+      }
+    },
+    "Start My Services": {
+      "commandName": "DockerCompose",
+      "commandVersion": "1.0",
+      "composeLaunchAction": "LaunchBrowser",
+      "composeLaunchServiceName": "erp.e00t.api",
+      "composeLaunchUrl": "{Scheme}://localhost:{ServicePort}/swagger",
+      "serviceActions": {
+        "docker-mssql": "DoNotStart",
+        "erp.counter.api": "StartDebugging",
+        "erp.e00t.api": "StartDebugging",
+        "erp.admin.frontend": "DoNotStart"
+      }
+    },
+    "Start Front End": {
+      "commandName": "DockerCompose",
+      "commandVersion": "1.0",
+      "serviceActions": {
+        "docker-mssql": "DoNotStart",
+        "erp.admin.frontend": "StartWithoutDebugging",
+        "erp.counter.api": "DoNotStart",
+        "erp.e00t.api": "DoNotStart"
+      }
+    }
+  }
+}

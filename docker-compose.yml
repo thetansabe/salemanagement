@@ -1,0 +1,59 @@
+version: "3.4"
+
+networks:
+    ERPNetwork:
+
+
+services:
+    docker-mssql:
+        container_name: docker-mssql
+        image: mcr.microsoft.com/mssql/server:2019-latest
+        environment:
+            ACCEPT_EULA: "Y"
+            MSSQL_SA_PASSWORD: "sql@Docker123"
+        ports:
+            - "1433:1433"
+        networks:
+            - ERPNetwork
+
+    erp.e00t.api:
+        container_name: erp-e00t
+        image: ${DOCKER_REGISTRY-}erpe00tapi
+        build:
+            context: .
+            dockerfile: WebApp/ERP.E00T.Api/Dockerfile
+        environment:
+            MssqlConn: "Server=docker-mssql,1433; Initial Catalog=SaleManagement; User ID=sa; Password=sql@Docker123; TrustServerCertificate=True; Encrypt=false"
+            RedisConn: "redis-11216.c251.east-us-mz.azure.cloud.redislabs.com:11216, password=HH70UxhF0KOwE4cpL3et788H7eUwQs8I"
+        volumes:
+            - ./mssql-data:/var/opt/mssql/data
+        ports:
+            - "8082:80"
+        networks:
+            - ERPNetwork
+
+    # erp.counter.api:
+    #     container_name: erp-counter
+    #     image: ${DOCKER_REGISTRY-}erpcounterapi
+    #     build:
+    #         context: .
+    #         dockerfile: WebApp/ERP.Counter.Api/Dockerfile
+    #     environment:
+    #         MssqlConn: "Server=docker-mssql,1433; Initial Catalog=SaleManagement; User ID=sa; Password=sql@Docker123; TrustServerCertificate=True; Encrypt=false"
+    #     volumes:
+    #         - ./mssql-data:/var/opt/mssql/data
+    #     ports:
+    #         - "8081:80"
+    #     networks:
+    #         - ERPNetwork
+
+    erp.admin.fe:
+        container_name: erp-admin-fe
+        image: ${DOCKER_REGISTRY-}erpadminfe
+        build:
+            context: .
+            dockerfile: FrontEnd/admin/Dockerfile
+        ports:
+            - "7001:7001"
+        networks:
+            - ERPNetwork

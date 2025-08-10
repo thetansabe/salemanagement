@@ -1,0 +1,93 @@
+// /* You can add global styles to this file, and also import other style files */
+// // just import files
+// @import './styles/variables';
+// @import './styles/minxins';
+// @import './styles/functions';
+// @import './styles/resets';
+
+// @import './styles/utilities'
+
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+/* You can add global styles to this file, and also import other style files */
+:root {
+  font-size: 16px; /*set 1 rem = 10px*/
+  font-family: "Montserrat", sans-serif;
+  --text-primary: #ffffff;
+  --text-secondary: #ecececce;
+  --bg-primary: #23232e;
+  --bg-secondary: #141418;
+  --primary-blue: rgb(69, 69, 189);
+  --bg-main: rgb(240, 222, 239);
+  --text-primary-light: #1ba8f0;
+  --white-primary: #ffffff;
+  --white-shadow: rgba(194, 191, 191, 0.404);
+  --bg-dark: rgb(15, 23, 42);
+  --bg-darkshade: rgb(30, 41, 59);
+  --text-dark: #f62682;
+  --bg-dark-secondary: #5f1f3c;
+}
+
+.light {
+  --bg-nav: var(--white-primary);
+  --primary-color: var(--text-primary-light);
+  --bg-shadow: var(--white-shadow);
+  --text-prime: var(--bg-secondary);
+  --bg-container: var(--bg-main);
+  --basic-border: var(--text-secondary);
+  --input-text: var(--bg-secondary);
+}
+
+.dark {
+  --bg-nav: var(--bg-dark);
+  --primary-color: var(--text-dark);
+  --bg-shadow: var(--bg-darkshade);
+  --text-prime: var(--text-secondary);
+  --bg-container: var(--bg-dark-secondary);
+  --basic-border: var(--text-dark);
+  --input-text: white;
+}
+sc-root {
+  width: 100%;
+}
+body {
+  color: black;
+  background-color: white;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  overflow: hidden;
+  overflow-y: auto;
+  width: inherit;
+}
+
+*::-webkit-scrollbar {
+  width: 0.5rem;
+  height: 0.5rem;
+  
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 20px;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+.basic-input {
+  background-color: transparent;
+  border: 2px solid var(--basic-border);
+  color: var(--input-text);
+}
+.basic-input:focus {
+  outline: none !important;
+}

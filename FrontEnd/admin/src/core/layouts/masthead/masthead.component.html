@@ -1,0 +1,30 @@
+<div class="masthead">
+    <div class="masthead-left logo">
+      <i class="fa-solid fa-bars"></i>
+      <span>Admin</span>
+      <a href="#"></a>
+    </div>
+
+    <div class="masthead-right">
+      <div class="masthead-right_noti">
+        <i class="fa-solid fa-bell"></i>
+        <span class="masthead-noticount">99+</span>
+      </div>
+
+      <div class="masthead-right_account">
+        <div class="masthead-account_avatar">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+
+        <div class="masthead-account_info">
+          <div class="masthead-info_title" (click)="ToggleOption.showAccountOptions()">
+            <span>Nguyễn Văn A</span>
+            <i class="fa-solid fa-caret-down"></i>
+          </div>
+
+          <components-user-option *ngIf="ToggleOption.isAccountOptionShow"></components-user-option>
+        </div>
+      </div>
+    </div>
+  </div>
+

@@ -1,0 +1,75 @@
+<div class="table-container">
+    <table class="product-list-table">
+        <thead>
+            <tr>
+                <th>ProdID</th>
+                <th>ProdName</th>
+                <th>UnitName</th>
+                <th>PartnerName</th>
+                <th>CatName</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tr *ngFor="let p of this.products$ | async; let idx = index">
+            <td>{{p.productId2}}</td>
+            <td>{{p.productName}}</td>
+            <td>{{p.unitName}}</td>
+            <td>{{p.partnerName}}</td>
+            <td>{{p.catName}}</td>
+            <td class="btn-container">
+                <button class="bg-success" (click)="onEdit(p)">Edit</button>
+                <button class="bg-warning"(click)="onDelete(p)">Delete</button>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div>
+    <ng-template [ngIf]="toDisplay">
+        <section class="form-container">
+            <form  action="" method="put">
+                <div class="form__header">
+                    <h2>Full page Form</h2>
+                    <button (click)="onClose()">&times;</button>
+                </div>
+                <div class="img-container">
+                    <img src="/assets/img/product_edit.jpg" alt="">
+                </div>
+                <div class="form__body">
+                    <div class="form__body__group">
+                        <label for="prodName">Product 's name: </label>
+                        <input required 
+                               id="prodName" 
+                               type="text" 
+                               [(ngModel)]="this.ProductFocused.productName" 
+                               name="prodName"
+                        >
+                    </div> 
+                    <!-- Het from group -->
+    
+                    <div class="form__body__group">
+                        <label for="unitName">Product 's unit: </label>
+                            <select id="unitName" [(ngModel)]="this.ProductFocused.unitName" name="unitName"> 
+                                <option value="this.ProductFocused.unitName" [defaultSelected]>{{this.ProductFocused.unitName}}</option>
+                                <option *ngFor="let unit of this.units" [ngValue]="unit">{{unit}}</option>
+                        </select>
+                    </div> 
+                    <!-- Het from group -->
+                </div>
+                <div class="form__footer">
+                    <button (click)="onEditConfirm()">Edit</button>
+                </div>
+            </form>
+        </section>
+        <br>
+    </ng-template>
+    <ng-template [ngIf]="toDelete">
+        <sc-notification-box [message]="'Do you want to delete this product?'"
+                             [isOkCancelBtn]="true"
+                             (onCloseBtnClick)="onClose()"
+                             (onOkBtnClick)="onDeleteConfirm()"
+                             (onCancelBtnClick)="onClose()"
+        >
+        </sc-notification-box>
+    </ng-template>
+</div>

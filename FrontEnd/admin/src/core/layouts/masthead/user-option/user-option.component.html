@@ -1,0 +1,35 @@
+<ul class="masthead-info_option">
+    <li class="info-option_item">
+        <div *ngIf="!switchDark.isOn">
+          <i class="fa-solid fa-moon"></i>
+          <span>Bật tối</span>
+        </div>
+  
+        <div *ngIf="switchDark.isOn">
+          <i class="fa-solid fa-sun"></i>
+          <span>Tắt tối</span>
+        </div>
+      
+        <label class="toggle" for="toggle">
+          <input type="checkbox" id="toggle"
+          (change)="switchDark.switchDark()"
+          />
+          <div class="slider"></div>
+        </label>
+    </li>
+  
+    <li class="info-option_item">
+      <a href="#">
+        <i class="fa-solid fa-gear"></i>
+        <span>Cài đặt</span>
+      </a>
+    </li>
+  
+    <li class="info-option_item">
+      <a href="#">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Đăng xuất</span>
+      </a>
+    </li>
+  </ul>
+  

@@ -1,0 +1,70 @@
+<div class="bg-white dark:bg-slate-500 justify-between p-3 ml-5">
+    <h2 class="text-lg font-bold dark:text-white mb-4">
+      Thêm sản phẩm vào bảng giá:
+    </h2>
+
+    <div class="flex items-center my-3">
+      <button
+        class="h-[36px] bg-green-600 text-white active:bg-pink-600 font-bold text-sm px-4 py-2 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+        (click)="getAddedItems()"
+        >
+        <i class="fa-solid fa-check mr-2"></i>
+        Add selected
+      </button>
+
+      <button
+        class="ml-5 h-[36px] bg-yellow-600 text-white active:bg-pink-600 font-bold text-sm px-4 py-2 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+      >
+        <i class="fa-solid fa-circle-exclamation mr-2"></i>
+        Add all
+      </button>
+    </div>
+    <div class="flex items-center mb-4">
+      <span class="w-[26%]">Find product:</span>
+      <input type="text" class="p-1 rounded-md basic-input w-full" />
+    </div>
+    <!-- product table -->
+    <div class="overflow-x-auto shadow-md sm:rounded-lg">
+      <table
+        class="w-full text-sm text-left text-gray-500 dark:text-gray-400"
+      >
+        <thead
+          class="text-xs text-gray-900 uppercase bg-gray-200 dark:bg-gray-700 dark:text-gray-400"
+        >
+          <tr>
+            <th scope="col" class="p-2"></th>
+            <th scope="col" class="p-2">STT</th>
+            <th scope="col" class="p-2 text-center">Mã hàng</th>
+            <th scope="col" class="p-2 text-center">Tên hàng</th>
+            <th scope="col" class="p-2">Nhóm</th>
+            <th scope="col" class="p-2">ĐVT</th>
+            <th scope="col" class="p-2">Tên ĐVT</th>
+          </tr>
+        </thead>
+        <tbody *ngIf="(itemsForCreate$ | async) as items">
+          <tr *ngFor="let item of items; let i = index"
+            class="bg-white border-b dark:bg-gray-900 dark:border-gray-700">
+            <th
+              scope="row"
+              class="p-2 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+            >
+              <input type="checkbox" [value]="item.prodID" (click)="addItemForCreate(item.prodID)"/>
+            </th>
+            <th
+              scope="row"
+              class="p-2 font-medium text-gray-900 whitespace-nowrap dark:text-white text-center"
+            >
+              {{ i + 1}}
+            </th>
+            <td class="p-2 text-center w-[120px]">
+              <div class="truncate w-[120px] md:text-ellipsis">{{ item.prodID }}</div>
+            </td>
+            <td class="p-2 text-center overflow-hidden truncate">{{ item.prodName }}</td>
+            <td class="p-2 text-center ">{{ item.prodCatName }}</td>
+            <td class="px-6 py-4 text-center">{{ item.unitID }}</td>
+            <td class="px-6 py-4 text-center ">{{ item.unitName }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
